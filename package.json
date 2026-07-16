@@ -1,0 +1,12 @@
+{
+  "name": "procurement-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build a single self-contained HTML tracker with embedded data + smart search from DashBoard.xlsx",
+  "scripts": {
+    "build": "node --max-old-space-size=4096 build.js"
+  },
+  "dependencies": {
+    "xlsx": "0.18.5"
+  }
+}

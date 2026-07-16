@@ -1,0 +1,8 @@
+# Raw source data — never commit the plaintext Excel export
+*.xlsx
+
+# Build tooling
+node_modules/
+
+# OS cruft
+.DS_Store
