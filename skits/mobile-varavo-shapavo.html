@@ -1,0 +1,645 @@
+<title>ಮೊಬೈಲ್ — ವರವೋ? ಶಾಪವೋ?</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@500;700;800&family=Noto+Sans+Kannada:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#EDF0EA;
+    --paper-2:#E3E8DF;
+    --card:#F7F9F4;
+    --ink:#16201C;
+    --ink-2:#42514A;
+    --ink-3:#6E7D74;
+    --rule:#CBD4C7;
+    --rule-soft:#DCE3D8;
+    --red:#B33124;
+    --red-soft:#F0DCD7;
+    --teal:#0B7C84;
+    --teal-soft:#D5E8E7;
+    --saffron:#C4820F;
+    --focus:#0B7C84;
+    --shadow:0 1px 0 rgba(22,32,28,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#111714;
+      --paper-2:#161E1A;
+      --card:#1A2320;
+      --ink:#E8EEE7;
+      --ink-2:#AFBDB4;
+      --ink-3:#7E8D85;
+      --rule:#2B3833;
+      --rule-soft:#232E29;
+      --red:#E8735F;
+      --red-soft:#3A211C;
+      --teal:#54C4C6;
+      --teal-soft:#12302F;
+      --saffron:#E5AE4A;
+      --focus:#54C4C6;
+      --shadow:0 1px 0 rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#111714;
+    --paper-2:#161E1A;
+    --card:#1A2320;
+    --ink:#E8EEE7;
+    --ink-2:#AFBDB4;
+    --ink-3:#7E8D85;
+    --rule:#2B3833;
+    --rule-soft:#232E29;
+    --red:#E8735F;
+    --red-soft:#3A211C;
+    --teal:#54C4C6;
+    --teal-soft:#12302F;
+    --saffron:#E5AE4A;
+    --focus:#54C4C6;
+    --shadow:0 1px 0 rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans Kannada","Nirmala UI",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding-inline:20px;padding-block:0 72px}
+
+  /* ---------- masthead ---------- */
+  header.mast{padding-block:40px 22px;border-bottom:2px solid var(--ink)}
+  .kicker{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-3);margin:0 0 14px
+  }
+  h1{
+    font-family:"Anek Kannada","Noto Sans Kannada",sans-serif;
+    font-weight:800;font-size:clamp(2.1rem,7vw,3.4rem);
+    line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em;
+  }
+  h1 .q{color:var(--red)}
+  h1 .q2{color:var(--teal)}
+  .standfirst{margin:14px 0 0;color:var(--ink-2);max-width:52ch;font-size:1.02rem}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;
+    letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase;
+  }
+
+  /* ---------- cast ---------- */
+  .cast{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  @media (max-width:560px){.cast{grid-template-columns:1fr}}
+  .role{
+    background:var(--card);border:1px solid var(--rule);border-radius:2px;
+    padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);
+  }
+  .role[data-who="rahul"]{border-left:4px solid var(--red)}
+  .role[data-who="mobile"]{border-left:4px solid var(--teal)}
+  .role-name{font-family:"Anek Kannada",sans-serif;font-weight:700;font-size:1.25rem;line-height:1.2}
+  .role[data-who="rahul"] .role-name{color:var(--red)}
+  .role[data-who="mobile"] .role-name{color:var(--teal)}
+  .role-note{font-size:.88rem;color:var(--ink-2);margin:-4px 0 0}
+  label.fld{
+    display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px
+  }
+  select,button,input[type="range"]{font-family:inherit}
+  select{
+    width:100%;padding:7px 9px;font-size:.85rem;color:var(--ink);
+    background:var(--paper);border:1px solid var(--rule);border-radius:2px;
+  }
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+  /* ---------- transport ---------- */
+  .console{
+    position:sticky;top:0;z-index:20;margin-top:26px;
+    background:var(--paper-2);border:1px solid var(--rule);border-top:3px solid var(--ink);
+    border-radius:2px;
+  }
+  .console-row{display:flex;align-items:center;gap:12px;padding:12px 14px;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+    padding:9px 18px;border-radius:2px;cursor:pointer;font-size:.92rem;font-weight:600;
+    font-family:"Anek Kannada",sans-serif;
+  }
+  .btn:hover{opacity:.88}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+  .btn.ghost:hover{border-color:var(--ink);opacity:1}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .cue{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;
+    color:var(--ink-3);letter-spacing:.05em;font-variant-numeric:tabular-nums;margin-inline-start:auto
+  }
+  .rate{display:flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3)}
+  .rate input{width:104px;accent-color:var(--teal)}
+  .toggles{display:flex;gap:16px;flex-wrap:wrap;padding:0 14px 12px}
+  .toggle{display:flex;align-items:center;gap:7px;font-size:.82rem;color:var(--ink-2);cursor:pointer}
+  .toggle input{accent-color:var(--teal);width:15px;height:15px}
+  .bar{height:3px;background:var(--rule-soft)}
+  .bar span{display:block;height:100%;width:0;background:var(--saffron);transition:width .3s linear}
+  @media (prefers-reduced-motion: reduce){.bar span{transition:none}}
+  .notice{
+    padding:10px 14px;border-top:1px solid var(--rule);background:var(--red-soft);
+    color:var(--ink);font-size:.84rem
+  }
+
+  /* ---------- script ---------- */
+  main{margin-top:34px;display:flex;flex-direction:column;gap:34px}
+  .scene{display:flex;flex-direction:column;gap:2px}
+  .scene-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .scene-no{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--saffron);
+    letter-spacing:.1em;font-variant-numeric:tabular-nums;flex:none
+  }
+  .scene-title{font-family:"Anek Kannada",sans-serif;font-weight:700;font-size:1.15rem;color:var(--ink-2)}
+  .line{
+    display:grid;grid-template-columns:96px 1fr;gap:0 14px;align-items:baseline;
+    padding:7px 12px 7px 10px;border-left:3px solid transparent;border-radius:2px;
+    cursor:pointer;background:none;border-top:0;border-right:0;border-bottom:0;
+    text-align:start;font:inherit;color:inherit;width:100%;
+  }
+  @media (max-width:560px){.line{grid-template-columns:1fr;gap:2px}}
+  .line:hover{background:var(--rule-soft)}
+  .who{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;padding-top:5px
+  }
+  .line[data-who="rahul"] .who{color:var(--red)}
+  .line[data-who="mobile"] .who{color:var(--teal)}
+  .line[data-who="both"] .who{color:var(--saffron)}
+  .say{font-size:1.04rem}
+  .line[data-who="dir"]{grid-template-columns:1fr;cursor:pointer}
+  .line[data-who="dir"] .say{font-style:italic;color:var(--ink-3);font-size:.93rem}
+  .line[data-who="both"] .say{font-family:"Anek Kannada",sans-serif;font-weight:700;font-size:1.3rem;color:var(--ink)}
+  .line.spoken .say{color:var(--ink-3)}
+  .line.spoken[data-who="both"] .say{color:var(--ink-3)}
+  .line.now{background:var(--card);border-left-color:var(--saffron);box-shadow:var(--shadow)}
+  .line.now[data-who="rahul"]{border-left-color:var(--red)}
+  .line.now[data-who="mobile"]{border-left-color:var(--teal)}
+  .line.now .say{color:var(--ink)}
+  .sfx{
+    font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+    color:var(--saffron);border:1px solid var(--saffron);border-radius:2px;
+    padding:1px 5px;margin-inline-start:8px;white-space:nowrap;vertical-align:2px
+  }
+
+  /* ---------- outro ---------- */
+  .props{
+    margin-top:40px;border:1px solid var(--rule);border-radius:2px;background:var(--card);
+    padding:18px 20px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline
+  }
+  .props h2{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-3);margin:0;font-weight:500
+  }
+  .props ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.92rem;color:var(--ink-2)}
+  footer{margin-top:34px;font-size:.82rem;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:14px}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <p class="kicker">ಶಾಲಾ ನಾಟಕ · ಧ್ವನಿ ಪ್ರದರ್ಶನ · ಕನ್ನಡ</p>
+    <h1>ಮೊಬೈಲ್ — ವರವೋ<span class="q">?</span> ಶಾಪವೋ<span class="q2">?</span></h1>
+    <p class="standfirst">ಎರಡು ಪಾತ್ರಗಳ ಸಂಭಾಷಣೆ. ಕೆಳಗಿನ “ಪ್ರದರ್ಶನ ಆರಂಭ” ಒತ್ತಿ — ಸ್ಕಿಟ್ ಧ್ವನಿಯಲ್ಲಿ ನಡೆಯುತ್ತದೆ. ಯಾವುದೇ ಸಾಲನ್ನು ಒತ್ತಿದರೆ ಅಲ್ಲಿಂದ ಮುಂದುವರಿಯುತ್ತದೆ.</p>
+    <div class="meta">
+      <span>ಅವಧಿ ≈ 6 ನಿಮಿಷ</span>
+      <span>ಪಾತ್ರಗಳು 2</span>
+      <span>ದೃಶ್ಯಗಳು 6</span>
+    </div>
+  </header>
+
+  <section class="cast" aria-label="ಪಾತ್ರಗಳು ಮತ್ತು ಧ್ವನಿ">
+    <div class="role" data-who="rahul">
+      <div class="role-name">ರಾಹುಲ್</div>
+      <p class="role-note">ಮೊಬೈಲ್‌ಗೆ ಅಡಿಕ್ಟ್ ಆಗಿರುವ ವಿದ್ಯಾರ್ಥಿ</p>
+      <div>
+        <label class="fld" for="voice-rahul">ಧ್ವನಿ</label>
+        <select id="voice-rahul"></select>
+      </div>
+    </div>
+    <div class="role" data-who="mobile">
+      <div class="role-name">ಮೊಬೈಲ್</div>
+      <p class="role-note">ಮನುಷ್ಯನಂತೆ ಮಾತನಾಡುವ ಮೊಬೈಲ್</p>
+      <div>
+        <label class="fld" for="voice-mobile">ಧ್ವನಿ</label>
+        <select id="voice-mobile"></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="console" aria-label="ನಿಯಂತ್ರಣ">
+    <div class="console-row">
+      <button class="btn" id="play">ಪ್ರದರ್ಶನ ಆರಂಭ</button>
+      <button class="btn ghost" id="stop" disabled>ನಿಲ್ಲಿಸು</button>
+      <div class="rate">
+        <label class="fld" for="rate" style="margin:0">ವೇಗ</label>
+        <input type="range" id="rate" min="0.6" max="1.4" step="0.05" value="0.95">
+        <span id="rate-val">0.95×</span>
+      </div>
+      <span class="cue" id="cue">ಸಾಲು 0 / 0</span>
+    </div>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="opt-sfx" checked> ಅಲಾರಂ ಶಬ್ದ</label>
+      <label class="toggle"><input type="checkbox" id="opt-dir"> ರಂಗಸೂಚನೆಗಳನ್ನೂ ಓದು</label>
+      <label class="toggle"><input type="checkbox" id="opt-scroll" checked> ಸಾಲಿನ ಜೊತೆ ಸ್ಕ್ರಾಲ್</label>
+    </div>
+    <div class="bar"><span id="bar"></span></div>
+    <div class="notice" id="notice" hidden></div>
+  </section>
+
+  <main id="script"></main>
+
+  <section class="props">
+    <h2>ಬೇಕಾಗುವ ವಸ್ತುಗಳು</h2>
+    <ul><li>ಒಂದು ಮೊಬೈಲ್</li><li>ಒಂದು ಶಾಲಾ ಬ್ಯಾಗ್</li><li>ಒಂದು ಪುಸ್ತಕ</li></ul>
+  </section>
+
+  <footer>ಧ್ವನಿ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನ ಸ್ಪೀಚ್ ಎಂಜಿನ್‌ನಿಂದ ಬರುತ್ತದೆ. ಕನ್ನಡ ಧ್ವನಿ ಸಿಗದಿದ್ದರೆ ಹತ್ತಿರದ ಭಾರತೀಯ ಧ್ವನಿ ಆಯ್ಕೆಯಾಗುತ್ತದೆ — ಪಾತ್ರಗಳ ಪಿಚ್ ಬೇರೆ ಬೇರೆ ಇರುತ್ತದೆ.</footer>
+</div>
+
+<script>
+const SCENES = [
+ {n:"ದೃಶ್ಯ ೧", t:"ಬೆಳಗಿನ ಜಾವ", lines:[
+  ["dir","(ರಾಹುಲ್ ನೆಲದ ಮೇಲೆ ಮಲಗಿರುತ್ತಾನೆ. ಅಲಾರಂ ಶಬ್ದ ಬರುತ್ತದೆ.)","alarm"],
+  ["mobile","ಟಿಂಗ್ ಟಿಂಗ್! ಎದ್ದೇಳು! ಬೆಳಿಗ್ಗೆ ಆಯ್ತು!"],
+  ["rahul","ಇನ್ನೂ ಐದು ನಿಮಿಷ ಮಲಗಲಿ..."],
+  ["mobile","ನಿನ್ನೆ ಕೂಡ ಇದೇ ಹೇಳಿದ್ದೆ."],
+  ["rahul","ಸರಿ... ಐದು ನಿಮಿಷ ಮಾತ್ರ!"],
+  ["dir","(ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮೊಬೈಲ್ ಮತ್ತೆ ಶಬ್ದ ಮಾಡುತ್ತದೆ.)","alarm"],
+  ["mobile","ಟಿಂಗ್ ಟಿಂಗ್! ಎದ್ದೇಳು!"],
+  ["rahul","ಅಯ್ಯೋ! ನೀನು ಯಾಕೆ ಇಷ್ಟು ಕಿರಿಕಿರಿ ಮಾಡ್ತೀಯಾ?"],
+  ["mobile","ನನ್ನ ಕೆಲಸ ಅಲಾರಂ ಕೊಡುವುದು. ನಿನ್ನ ಕೆಲಸ ಎದ್ದೇಳುವುದು!"],
+  ["rahul","ಸರಿ ಸರಿ!"],
+  ["dir","(ರಾಹುಲ್ ಎದ್ದು ಮೊದಲು ಮೊಬೈಲ್ ನೋಡುತ್ತಾನೆ.)"],
+  ["mobile","ಏನಿದು? ಮೊದಲು ನನ್ನನ್ನೇ ನೋಡ್ತೀಯಾ?"],
+  ["rahul","ಹೌದು. ಶುಭೋದಯ!"],
+  ["mobile","ನಿನ್ನ ಮನೆಯವರಿಗೆ ಶುಭೋದಯ ಹೇಳೋದು ಮರೆತುಹೋಯಿತಾ?"],
+  ["dir","(ಪ್ರೇಕ್ಷಕರು ನಗುವಂತೆ ವಿರಾಮ.)"]
+ ]},
+ {n:"ದೃಶ್ಯ ೨", t:"ಓದಿನ ಸಮಯ", lines:[
+  ["dir","(ರಾಹುಲ್ ಪುಸ್ತಕ ತೆರೆದು ಕುಳಿತುಕೊಳ್ಳುತ್ತಾನೆ.)"],
+  ["rahul","ಇವತ್ತು ಚೆನ್ನಾಗಿ ಓದಬೇಕು. ನಾಳೆ ಪರೀಕ್ಷೆ ಇದೆ."],
+  ["mobile","ಬಹಳ ಒಳ್ಳೆಯ ನಿರ್ಧಾರ!"],
+  ["rahul","ಒಂದು ನಿಮಿಷ ನಿನ್ನಿಂದ ಪಾಠದ ವಿಷಯ ಹುಡುಕುತ್ತೇನೆ."],
+  ["mobile","ಸರಿ."],
+  ["dir","(ರಾಹುಲ್ ಮೊಬೈಲ್ ನೋಡುತ್ತಾನೆ.)"],
+  ["rahul","ಅಯ್ಯೋ! ಒಂದು ಹೊಸ ಸಂದೇಶ!","ping"],
+  ["mobile","ಅದನ್ನು ನಂತರ ನೋಡಬಹುದು."],
+  ["rahul","ಒಂದು ನಿಮಿಷ ಮಾತ್ರ."],
+  ["dir","(ಸ್ವಲ್ಪ ಹೊತ್ತು ಮೊಬೈಲ್ ನೋಡುತ್ತಾನೆ.)"],
+  ["mobile","ಒಂದು ನಿಮಿಷ ಆಯ್ತು."],
+  ["rahul","ಸರಿ... ಈಗ ಓದುತ್ತೇನೆ."],
+  ["dir","(ಮತ್ತೆ ಮೊಬೈಲ್ ನೋಡುತ್ತಾನೆ.)"],
+  ["mobile","ಮತ್ತೆ ಏನು?"],
+  ["rahul","ಒಂದು ವಿಡಿಯೋ ಬಂದಿದೆ."],
+  ["mobile","ನೀನು ಓದಲು ಕುಳಿತಿದ್ದೀಯೋ, ವಿಡಿಯೋ ನೋಡಲು ಕುಳಿತಿದ್ದೀಯೋ?"],
+  ["rahul","ಎರಡೂ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ!"],
+  ["mobile","“ಸ್ವಲ್ಪ” ಅಂತ ಶುರು ಮಾಡಿ “ಎರಡು ಗಂಟೆ” ಅಂತ ಮುಗಿಸುವುದು ನಿನ್ನ ಹವ್ಯಾಸ!"]
+ ]},
+ {n:"ದೃಶ್ಯ ೩", t:"ಮೊಬೈಲ್‌ನ ಒಳ್ಳೆಯ ಮುಖ", lines:[
+  ["rahul","ಆದರೆ ನೀನು ಯಾವಾಗಲೂ ಕೆಟ್ಟವನೇ ಅಲ್ಲ."],
+  ["mobile","ಅಯ್ಯೋ! ಕೊನೆಗೂ ನನ್ನ ಒಳ್ಳೆಯ ಗುಣ ನೆನಪಾಯಿತಾ?"],
+  ["rahul","ಹೌದು. ನಿನ್ನಿಂದ ನಾನು ತುಂಬಾ ವಿಷಯಗಳನ್ನು ಕಲಿಯಬಹುದು."],
+  ["mobile","ಸರಿಯಾಗಿದೆ!"],
+  ["rahul","ಶಿಕ್ಷಕರು ಹೇಳಿದ ಪಾಠ ಅರ್ಥವಾಗದಿದ್ದರೆ, ನಿನ್ನ ಸಹಾಯದಿಂದ ಮತ್ತೆ ಕಲಿಯಬಹುದು."],
+  ["mobile","ಹೌದು!"],
+  ["rahul","ದೂರದಲ್ಲಿರುವ ಅಜ್ಜ-ಅಜ್ಜಿಯ ಜೊತೆ ಮಾತನಾಡಬಹುದು."],
+  ["mobile","ಹೌದು!"],
+  ["rahul","ದಾರಿ ಗೊತ್ತಿಲ್ಲದಿದ್ದರೆ ದಾರಿ ಹುಡುಕಬಹುದು."],
+  ["mobile","ಹೌದು!"],
+  ["rahul","ತುರ್ತು ಸಮಯದಲ್ಲಿ ಕರೆ ಮಾಡಬಹುದು."],
+  ["mobile","ಹೌದು!"],
+  ["rahul","ಹೊಸ ವಿಷಯಗಳ ಬಗ್ಗೆ ಮಾಹಿತಿ ಪಡೆಯಬಹುದು."],
+  ["mobile","ನೋಡಿದಿಯಾ? ನಾನು ಎಷ್ಟು ಉಪಯುಕ್ತ!"],
+  ["rahul","ಹೌದು. ನೀನು ನನ್ನ ಒಳ್ಳೆಯ ಸ್ನೇಹಿತ!"],
+  ["mobile","ಸ್ನೇಹಿತನಾ?"],
+  ["rahul","ಹೌದು!"],
+  ["mobile","ಹಾಗಾದರೆ ದಿನಕ್ಕೆ ಎಂಟು ಗಂಟೆ ನನ್ನ ಜೊತೆ ಇರಬೇಕಾ?"],
+  ["rahul","ಅಯ್ಯೋ... ಅಷ್ಟು ಬೇಡ!"]
+ ]},
+ {n:"ದೃಶ್ಯ ೪", t:"ಮೊಬೈಲ್‌ನ ಕೆಟ್ಟ ಮುಖ", lines:[
+  ["mobile","ಈಗ ನನ್ನ ಇನ್ನೊಂದು ಮುಖ ನೋಡೋಣ."],
+  ["rahul","ಇನ್ನೊಂದು ಮುಖ?"],
+  ["mobile","ಹೌದು. ನೀನು ನನ್ನನ್ನು ಹೆಚ್ಚು ಬಳಸಿದರೆ ಏನಾಗುತ್ತದೆ ಗೊತ್ತಾ?"],
+  ["rahul","ಏನಾಗುತ್ತದೆ?"],
+  ["mobile","ಓದಿಗೆ ಸಮಯ ಕಡಿಮೆಯಾಗುತ್ತದೆ."],
+  ["rahul","ಸರಿ."],
+  ["mobile","ಆಟ ಆಡಲು ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ."],
+  ["rahul","ಸರಿ."],
+  ["mobile","ರಾತ್ರಿ ಬೇಗ ಮಲಗುವುದಿಲ್ಲ."],
+  ["rahul","ಸರಿ."],
+  ["mobile","ಮನೆಯವರ ಜೊತೆ ಮಾತನಾಡುವುದಿಲ್ಲ."],
+  ["rahul","ಸರಿ."],
+  ["mobile","ಕಣ್ಣುಗಳಿಗೆ ತೊಂದರೆ ಆಗಬಹುದು."],
+  ["rahul","ಸರಿ."],
+  ["mobile","ಈಗ ಹೇಳು — ನಾನು ಒಳ್ಳೆಯವನೋ, ಕೆಟ್ಟವನೋ?"],
+  ["rahul","ನೀನು ಎರಡೂ!"],
+  ["mobile","ಹೇಗೆ?"],
+  ["rahul","ನಿನ್ನನ್ನು ಸರಿಯಾಗಿ ಬಳಸಿದರೆ ನೀನು ಒಳ್ಳೆಯವನು. ಅತಿಯಾಗಿ ಬಳಸಿದರೆ ನೀನು ಸಮಸ್ಯೆ!"],
+  ["mobile","ಬಹಳ ಸರಿಯಾಗಿ ಹೇಳಿದೆ!"]
+ ]},
+ {n:"ದೃಶ್ಯ ೫", t:"ಯಾರು ಯಾರನ್ನು ನಿಯಂತ್ರಿಸುತ್ತಾರೆ?", lines:[
+  ["dir","(ರಾಹುಲ್ ಮೊಬೈಲ್ ಅನ್ನು ನೋಡುತ್ತಾ ಯೋಚಿಸುತ್ತಾನೆ.)"],
+  ["rahul","ಒಂದು ಪ್ರಶ್ನೆ ಕೇಳಲಿ?"],
+  ["mobile","ಕೇಳು."],
+  ["rahul","ನಾನು ನಿನ್ನನ್ನು ಬಳಸುತ್ತಿದ್ದೇನೆಯೋ... ನೀನೇ ನನ್ನನ್ನು ಬಳಸುತ್ತಿದ್ದೀಯೋ?"],
+  ["dir","(ಮೊಬೈಲ್ ಸ್ವಲ್ಪ ನಗುತ್ತದೆ.)"],
+  ["mobile","ಅದನ್ನೇ ನೀನು ಯೋಚಿಸಬೇಕು!"],
+  ["rahul","ಅಂದರೆ?"],
+  ["mobile","ನೀನು “ಐದು ನಿಮಿಷ ಮಾತ್ರ” ಎಂದು ನನ್ನನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತೀಯ."],
+  ["rahul","ಹೌದು."],
+  ["mobile","ಆದರೆ ಎರಡು ಗಂಟೆ ನನ್ನ ಜೊತೆ ಇರುತ್ತೀಯ!"],
+  ["rahul","ಅದು... ಸತ್ಯ."],
+  ["mobile","ಓದಲು ಕುಳಿತಾಗ ನನ್ನನ್ನು ನೋಡುತ್ತೀಯ."],
+  ["rahul","ಸತ್ಯ."],
+  ["mobile","ಊಟ ಮಾಡುವಾಗ ನನ್ನನ್ನು ನೋಡುತ್ತೀಯ."],
+  ["rahul","ಸತ್ಯ."],
+  ["mobile","ಮಲಗುವಾಗಲೂ ನನ್ನನ್ನು ನೋಡುತ್ತೀಯ."],
+  ["rahul","ಅಯ್ಯೋ!"],
+  ["mobile","ಹಾಗಾದರೆ ಹೇಳು — ಯಾರು ಯಾರನ್ನು ಬಳಸುತ್ತಿದ್ದಾರೆ?"],
+  ["dir","(ರಾಹುಲ್ ತಲೆ ಕೆಳಗೆ ಹಾಕುತ್ತಾನೆ.)"],
+  ["rahul","ಬಹುಶಃ... ನೀನೇ ನನ್ನನ್ನು ಬಳಸುತ್ತಿದ್ದೀಯ!"],
+  ["mobile","ಕೊನೆಗೂ ಸತ್ಯ ಗೊತ್ತಾಯ್ತು!"]
+ ]},
+ {n:"ದೃಶ್ಯ ೬", t:"ಅಂತ್ಯ", lines:[
+  ["dir","(ರಾಹುಲ್ ಮೊಬೈಲ್ ಅನ್ನು ಬದಿಗಿಡುತ್ತಾನೆ ಮತ್ತು ಪುಸ್ತಕ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾನೆ.)"],
+  ["mobile","ಏನಿದು?"],
+  ["rahul","ಇನ್ನು ಮುಂದೆ ನಿನ್ನನ್ನು ಬೇಕಾದಾಗ ಮಾತ್ರ ಬಳಸುತ್ತೇನೆ."],
+  ["mobile","ನನಗೆ ಕೋಪ ಬರಲ್ಲವಾ?"],
+  ["rahul","ಇಲ್ಲ!"],
+  ["mobile","ದಿನವಿಡೀ ನನ್ನನ್ನು ನೋಡಲ್ಲವಾ?"],
+  ["rahul","ಇಲ್ಲ!"],
+  ["mobile","ಆಟ?"],
+  ["rahul","ಸಮಯ ಸಿಕ್ಕಾಗ ಮಾತ್ರ."],
+  ["mobile","ಸಾಮಾಜಿಕ ಜಾಲತಾಣ?"],
+  ["rahul","ಮಿತಿಯಾಗಿ."],
+  ["mobile","ಓದು?"],
+  ["rahul","ಮೊದಲು!"],
+  ["mobile","ವಾಹ್! ಈಗ ನೀನು ನನ್ನ ಮಾಲೀಕ!"],
+  ["rahul","ಹೌದು!"],
+  ["dir","(ಇಬ್ಬರೂ ಪ್ರೇಕ್ಷಕರ ಕಡೆ ತಿರುಗುತ್ತಾರೆ.)"],
+  ["rahul","ಮೊಬೈಲ್ ನಮ್ಮ ಜೀವನವನ್ನು ಸುಲಭಗೊಳಿಸುತ್ತದೆ."],
+  ["mobile","ಆದರೆ ಅದನ್ನು ಅತಿಯಾಗಿ ಬಳಸಿದರೆ ನಮ್ಮ ಸಮಯವನ್ನು ಕದ್ದುಕೊಳ್ಳುತ್ತದೆ."],
+  ["rahul","ಮೊಬೈಲ್ ಬಳಸುವುದು ತಪ್ಪಲ್ಲ."],
+  ["mobile","ಆದರೆ ಮೊಬೈಲ್‌ಗೆ ಗುಲಾಮರಾಗುವುದು ತಪ್ಪು!"],
+  ["both","“ಮೊಬೈಲ್ ಒಳ್ಳೆಯ ಸೇವಕ... ಆದರೆ ಕೆಟ್ಟ ಯಜಮಾನ!”"],
+  ["dir","(ಸ್ವಲ್ಪ ವಿರಾಮ.)"],
+  ["rahul","ಮೊಬೈಲ್ ನಮ್ಮ ಕೈಯಲ್ಲಿರಲಿ..."],
+  ["mobile","ನಮ್ಮ ಜೀವನ ಮೊಬೈಲ್‌ನ ಕೈಯಲ್ಲಿ ಇರಬಾರದು!"],
+  ["both","“ಮೊಬೈಲ್ ಅನ್ನು ನಿಯಂತ್ರಿಸಿ — ಮೊಬೈಲ್ ನಿಮ್ಮನ್ನು ನಿಯಂತ್ರಿಸಲು ಬಿಡಬೇಡಿ!”"],
+  ["dir","(ನಮಸ್ಕಾರ.)"]
+ ]}
+];
+
+const LABEL = {rahul:"ರಾಹುಲ್", mobile:"ಮೊಬೈಲ್", both:"ಇಬ್ಬರೂ", dir:"ರಂಗಸೂಚನೆ"};
+const SFX_LABEL = {alarm:"ಅಲಾರಂ", ping:"ಸಂದೇಶ"};
+
+/* ---- build the script ---- */
+const flat = [];
+const scriptEl = document.getElementById('script');
+SCENES.forEach((sc, si) => {
+  const sec = document.createElement('section');
+  sec.className = 'scene';
+  const head = document.createElement('div');
+  head.className = 'scene-head';
+  head.innerHTML = '<span class="scene-no">' + sc.n + '</span><span class="scene-title"></span>';
+  head.querySelector('.scene-title').textContent = sc.t;
+  sec.appendChild(head);
+  sc.lines.forEach(([who, text, sfx]) => {
+    const i = flat.length;
+    const btn = document.createElement('button');
+    btn.className = 'line';
+    btn.type = 'button';
+    btn.dataset.who = who;
+    btn.dataset.i = i;
+    btn.id = 'line-' + i;
+    const w = document.createElement('span');
+    w.className = 'who';
+    w.textContent = who === 'dir' ? '' : LABEL[who];
+    const s = document.createElement('span');
+    s.className = 'say';
+    s.textContent = text;
+    if (sfx) {
+      const tag = document.createElement('span');
+      tag.className = 'sfx';
+      tag.textContent = SFX_LABEL[sfx];
+      s.appendChild(tag);
+    }
+    btn.append(w, s);
+    sec.appendChild(btn);
+    flat.push({who, text, sfx, el: btn, scene: si});
+  });
+  scriptEl.appendChild(sec);
+});
+
+/* ---- controls ---- */
+const playBtn = document.getElementById('play');
+const stopBtn = document.getElementById('stop');
+const rate = document.getElementById('rate');
+const rateVal = document.getElementById('rate-val');
+const cue = document.getElementById('cue');
+const bar = document.getElementById('bar');
+const notice = document.getElementById('notice');
+const optSfx = document.getElementById('opt-sfx');
+const optDir = document.getElementById('opt-dir');
+const optScroll = document.getElementById('opt-scroll');
+const selRahul = document.getElementById('voice-rahul');
+const selMobile = document.getElementById('voice-mobile');
+const synth = window.speechSynthesis;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let voices = [];
+let idx = 0, run = 0, playing = false, timer = null;
+
+function setCue(){
+  cue.textContent = 'ಸಾಲು ' + Math.min(idx + (playing ? 1 : 0), flat.length) + ' / ' + flat.length;
+  bar.style.width = (100 * Math.min(idx + (playing ? 1 : 0), flat.length) / flat.length) + '%';
+}
+setCue();
+
+function rankVoice(v){
+  const l = (v.lang || '').toLowerCase().replace('_','-');
+  if (l.startsWith('kn')) return 0;
+  if (l.startsWith('te') || l.startsWith('ta') || l.startsWith('ml')) return 1;
+  if (l.startsWith('hi') || l.startsWith('mr')) return 2;
+  if (l.endsWith('-in')) return 3;
+  return 4;
+}
+function loadVoices(){
+  voices = (synth.getVoices() || []).slice().sort((a,b) => rankVoice(a) - rankVoice(b) || a.name.localeCompare(b.name));
+  [selRahul, selMobile].forEach(sel => {
+    const keep = sel.value;
+    sel.innerHTML = '';
+    voices.forEach((v, i) => {
+      const o = document.createElement('option');
+      o.value = i;
+      o.textContent = v.name + ' — ' + v.lang;
+      sel.appendChild(o);
+    });
+    if (keep && voices[keep]) sel.value = keep;
+  });
+  const kn = voices.filter(v => (v.lang||'').toLowerCase().startsWith('kn'));
+  if (voices.length){
+    selRahul.value = 0;
+    selMobile.value = kn.length > 1 ? 1 : 0;
+  }
+  if (!voices.length){
+    notice.hidden = false;
+    notice.textContent = 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಸಿಗಲಿಲ್ಲ. ಸ್ಕ್ರಿಪ್ಟ್ ಓದಲು ಸಿದ್ಧವಾಗಿದೆ — ಧ್ವನಿಗಾಗಿ Chrome ಅಥವಾ Edge ಬಳಸಿ.';
+  } else if (!kn.length){
+    notice.hidden = false;
+    notice.textContent = 'ಕನ್ನಡ (kn-IN) ಧ್ವನಿ ಈ ಸಾಧನದಲ್ಲಿ ಇಲ್ಲ. ಹತ್ತಿರದ ಭಾರತೀಯ ಧ್ವನಿ ಆಯ್ಕೆಯಾಗಿದೆ — ಉಚ್ಚಾರಣೆ ಸ್ವಲ್ಪ ಬೇರೆ ಇರಬಹುದು.';
+  } else {
+    notice.hidden = true;
+  }
+}
+loadVoices();
+synth.addEventListener?.('voiceschanged', loadVoices);
+if (!synth.addEventListener) synth.onvoiceschanged = loadVoices;
+
+/* ---- alarm / message chime via WebAudio ---- */
+let ac = null;
+function beep(freq, at, dur, type){
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type || 'triangle';
+  o.frequency.setValueAtTime(freq, ac.currentTime + at);
+  g.gain.setValueAtTime(0.0001, ac.currentTime + at);
+  g.gain.exponentialRampToValueAtTime(0.22, ac.currentTime + at + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + at + dur);
+  o.connect(g).connect(ac.destination);
+  o.start(ac.currentTime + at);
+  o.stop(ac.currentTime + at + dur + 0.02);
+}
+function sfx(kind){
+  if (!optSfx.checked) return 0;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+  } catch(e){ return 0; }
+  if (kind === 'alarm'){
+    beep(1180, 0, .16); beep(1180, .26, .16);
+    beep(1180, .9, .16); beep(1180, 1.16, .16);
+    return 1500;
+  }
+  beep(880, 0, .1, 'sine'); beep(1320, .1, .16, 'sine');
+  return 480;
+}
+
+function mark(i){
+  flat.forEach((l, j) => {
+    l.el.classList.toggle('now', j === i);
+    l.el.classList.toggle('spoken', j < i);
+  });
+  if (optScroll.checked && flat[i]){
+    flat[i].el.scrollIntoView({block:'center', behavior: reduce ? 'auto' : 'smooth'});
+  }
+}
+
+function voiceFor(who){
+  const sel = who === 'mobile' ? selMobile : selRahul;
+  return voices[sel.value] || null;
+}
+
+function step(){
+  if (!playing) return;
+  if (idx >= flat.length){ finish(); return; }
+  const line = flat[idx];
+  const my = run;
+  mark(idx);
+  setCue();
+
+  const wait = line.sfx ? sfx(line.sfx) : 0;
+  const go = () => {
+    if (my !== run || !playing) return;
+    const speak = line.who !== 'dir' || optDir.checked;
+    if (!speak || !voices.length){
+      timer = setTimeout(() => { if (my === run && playing){ idx++; step(); } },
+        line.who === 'dir' ? 1400 : Math.max(900, line.text.length * 55));
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(line.text.replace(/[()“”]/g, ''));
+    const v = voiceFor(line.who);
+    if (v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'kn-IN'; }
+    const r = parseFloat(rate.value);
+    if (line.who === 'mobile'){ u.pitch = 0.72; u.rate = r * 1.02; }
+    else if (line.who === 'rahul'){ u.pitch = 1.22; u.rate = r; }
+    else if (line.who === 'both'){ u.pitch = 1.0; u.rate = r * 0.92; }
+    else { u.pitch = 0.95; u.rate = r * 1.08; }
+    let done = false;
+    const next = () => {
+      if (done || my !== run || !playing) return;
+      done = true;
+      idx++;
+      timer = setTimeout(() => { if (my === run && playing) step(); }, line.who === 'both' ? 650 : 280);
+    };
+    u.onend = next;
+    u.onerror = next;
+    synth.speak(u);
+  };
+  if (wait) timer = setTimeout(go, wait); else go();
+}
+
+function start(from){
+  run++;
+  synth.cancel();
+  clearTimeout(timer);
+  if (typeof from === 'number') idx = from;
+  if (idx >= flat.length) idx = 0;
+  playing = true;
+  playBtn.textContent = 'ವಿರಾಮ';
+  stopBtn.disabled = false;
+  step();
+}
+function pause(){
+  run++;
+  playing = false;
+  synth.cancel();
+  clearTimeout(timer);
+  playBtn.textContent = 'ಮುಂದುವರಿಸು';
+  setCue();
+}
+function finish(){
+  run++;
+  playing = false;
+  synth.cancel();
+  clearTimeout(timer);
+  idx = flat.length;
+  flat.forEach(l => { l.el.classList.remove('now'); l.el.classList.add('spoken'); });
+  playBtn.textContent = 'ಮತ್ತೆ ಆರಂಭಿಸು';
+  stopBtn.disabled = true;
+  setCue();
+}
+function reset(){
+  run++;
+  playing = false;
+  synth.cancel();
+  clearTimeout(timer);
+  idx = 0;
+  flat.forEach(l => l.el.classList.remove('now','spoken'));
+  playBtn.textContent = 'ಪ್ರದರ್ಶನ ಆರಂಭ';
+  stopBtn.disabled = true;
+  setCue();
+}
+
+playBtn.addEventListener('click', () => {
+  if (playing) pause();
+  else start(idx >= flat.length ? 0 : idx);
+});
+stopBtn.addEventListener('click', reset);
+rate.addEventListener('input', () => { rateVal.textContent = parseFloat(rate.value).toFixed(2) + '×'; });
+scriptEl.addEventListener('click', e => {
+  const b = e.target.closest('.line');
+  if (!b) return;
+  start(parseInt(b.dataset.i, 10));
+});
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !/^(SELECT|INPUT|BUTTON)$/.test(e.target.tagName)){
+    e.preventDefault();
+    playing ? pause() : start(idx);
+  }
+});
+window.addEventListener('beforeunload', () => synth.cancel());
+</script>
